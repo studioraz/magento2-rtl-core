@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="SR\RtlCore\Api\CssFlipperInterface" type="SR\RtlCore\Model\Flipper\RtlCssNode"/>
+    <!-- Creating the admin's locale resolver starts an admin session. While a static file is generated that would
+         replace the user's login cookie, so it is created only when the current locale is really needed. -->
+    <type name="SR\RtlCore\Service\LocaleDirection">
+        <arguments>
+            <argument name="localeResolver" xsi:type="object">Magento\Framework\Locale\ResolverInterface\Proxy</argument>
+        </arguments>
+    </type>
+</config>

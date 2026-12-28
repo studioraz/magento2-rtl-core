@@ -1,0 +1,16 @@
+{
+    "name": "studioraz/magento2-rtl-core",
+    "description": "RTL engine for Magento 2: locale direction and CSS flipping. No visible effect on its own.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "ext-intl": "*",
+        "magento/framework": "~103.0",
+        "symfony/process": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"SR\\RtlCore\\": ""}
+    }
+}
