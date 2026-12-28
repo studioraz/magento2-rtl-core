@@ -40,8 +40,8 @@ function prepareBackground(declaration) {
     if (/[(,]/.test(position)) {
         return;
     }
-    if (/(^|\s)-\d/.test(position)) {
-        // A negative offset selects a picture in a sprite; it does not name a side.
+    if (/(^|\s)-\.?\d/.test(position) && !/(^|\s)(left|right)(?=\s|$)/i.test(position)) {
+        // A negative offset selects a picture in a sprite, unless a side is named.
         declaration.before(postcss.comment({text: 'rtl:ignore'}));
 
         return;

@@ -7815,7 +7815,7 @@ function prepareBackground(declaration) {
   if (/[(,]/.test(position)) {
     return;
   }
-  if (/(^|\s)-\d/.test(position)) {
+  if (/(^|\s)-\.?\d/.test(position) && !/(^|\s)(left|right)(?=\s|$)/i.test(position)) {
     declaration.before(postcss.comment({ text: "rtl:ignore" }));
     return;
   }

@@ -39,6 +39,12 @@ test('keeps sprite offsets', () => {
     assert.equal(flat('a{background-position:-20px -40px;left:0}'), 'a{background-position:-20px-40px;right:0}');
     assert.equal(flat('a{background:url(b-1.png) no-repeat 0 -18px}'), 'a{background:url(b-1.png)no-repeat0-18px}');
 });
+test('mirrors a named side when the other offset is negative', () => {
+    assert.equal(flat('a{background-position:right -48px}'), 'a{background-position:left-48px}');
+    assert.equal(flat('a{background:url(b.png) no-repeat left -8px}'), 'a{background:url(b.png)no-repeatright-8px}');
+    assert.equal(flat('a{background-position:left -80px bottom}'), 'a{background-position:right-80pxbottom}');
+});
+
 test('keeps sprite offsets in content rules', () => assert.equal(
     flat('.pb-a{background-position:-20px 0;left:0}'),
     ':where(.stage[dir="ltr"]).pb-a{background-position:-20px0;left:0}'
