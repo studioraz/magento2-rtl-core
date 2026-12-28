@@ -10,7 +10,11 @@
         "symfony/process": "*"
     },
     "autoload": {
-        "files": ["registration.php"],
-        "psr-4": {"SR\\RtlCore\\": ""}
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SR\\RtlCore\\": ""
+        }
     }
 }
